@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import '../model/model.dart';
+import '../model/user_model.dart';
 class UserService {
   final Dio dio = Dio();
   Future<List<User>> getUsers() async {final response = await dio.get("https://dummyjson.com/users",);

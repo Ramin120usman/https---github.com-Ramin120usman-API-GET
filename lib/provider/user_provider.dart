@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import '../model/model.dart';
+import '../model/user_model.dart';
 import '../service/user_service.dart';
 
 class UserProvider extends ChangeNotifier {

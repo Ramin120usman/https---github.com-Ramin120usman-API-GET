@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../model/model.dart';
+import '../model/user_model.dart';
 class UserCard extends StatelessWidget {
   final User user;
   final VoidCallback onTap;
