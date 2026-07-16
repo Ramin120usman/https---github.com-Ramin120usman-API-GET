@@ -1,4 +1,4 @@
-class Employee {
+class User {
   int id;
   String firstName;
   String lastName;
@@ -7,7 +7,8 @@ class Employee {
   String image;
   String company;
   String department;
-  Employee({
+
+  User({
     required this.id,
     required this.firstName,
     required this.lastName,
@@ -17,8 +18,9 @@ class Employee {
     required this.company,
     required this.department,
   });
-  factory Employee.fromJson(Map<String, dynamic> json) {
-    return Employee(
+
+  factory User.fromJson(Map<String, dynamic> json) {
+    return User(
       id: json["id"],
       firstName: json["firstName"],
       lastName: json["lastName"],

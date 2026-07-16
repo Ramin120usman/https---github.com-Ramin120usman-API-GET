@@ -1,39 +1,41 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../model/model.dart';
-import '../service/service.dart'; class EmployeeProvider extends ChangeNotifier {
- EmployeeService service = EmployeeService();
- List<Employee> employees = [];
-   bool isLoading = false;
+import '../service/user_service.dart';
+
+class UserProvider extends ChangeNotifier {
+  UserService service = UserService();
+  List<User> users = [];
+  bool isLoading = false;
   String errorMessage = "";
   Timer? debounce;
-  Future<void> getEmployees() async {
+  Future<void> getUsers() async {
   try {
-   isLoading = true;
-   errorMessage = "";
-   notifyListeners();
-
-     employees = await service.getEmployees();
-  }catch (e) {
+    isLoading = true;
+      errorMessage = "";
+      notifyListeners();
+      users = await service.getUsers();
+    } catch (e) {
     errorMessage = "error";
-  }
-   isLoading = false;
-  notifyListeners();
-  }
-  void searchEmployee(String text) {
-  if (debounce?.isActive ?? false) {
-     debounce!.cancel();
     }
-    debounce = Timer( Duration(milliseconds: 500),() async {
-    try {
+    isLoading = false;
+    notifyListeners();
+  }
+  void searchUser(String text) {
+    if (debounce?.isActive ?? false) {
+      debounce!.cancel();
+    }
+    debounce = Timer(
+     Duration(milliseconds: 500),() async {
+      try {
       isLoading = true;
-       notifyListeners();
-       employees = await service.searchEmployees(text);
-      }catch (e) {
-      errorMessage = "Failed";
-      }
-     isLoading = false;
-     notifyListeners();
+        notifyListeners();
+         users = await service.searchUsers(text);
+        } catch (e) {
+        errorMessage = "Failed";
+        }
+        isLoading = false;
+        notifyListeners();
       },
     );
   }
