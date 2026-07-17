@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/screens/user_details_screen.dart';
 import 'package:provider/provider.dart';
 import '../provider/user_provider.dart';
 import '../widgets/user_card.dart';
@@ -49,7 +50,7 @@ class _UserListScreenState extends State<UserListScreen> {
   itemCount:provider.users.length,
   itemBuilder:(context,index) {
   final user=provider.users[index];
-   return UserCard(user:user,onTap: () {},
+   return UserCard(user:user,onTap: (){Navigator.push(context, MaterialPageRoute(builder: (_)=>UserDetailScreen(user: user)));},
     );
            },
         );
