@@ -28,7 +28,6 @@ class _UserListScreenState extends State<UserListScreen> {
    border: OutlineInputBorder(),),         
     onChanged: (value) {provider.searchUser(value);
     },
-
    ),
     ),
   Expanded(child: Builder(
