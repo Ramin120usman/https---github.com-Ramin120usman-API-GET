@@ -5,7 +5,7 @@ import '../widgets/user_card.dart';
 class UserListScreen extends StatefulWidget {
   UserListScreen({super.key});
   @override
-  State<UserListScreen> createState() => _UserListScreenState();
+  State<UserListScreen>createState()=>_UserListScreenState();
 }
 class _UserListScreenState extends State<UserListScreen> {
   @override
@@ -17,40 +17,39 @@ class _UserListScreenState extends State<UserListScreen> {
   }
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<UserProvider>();
+    final provider=context.watch<UserProvider>();
     return Scaffold(
-      appBar: AppBar(title: Text("User"),),
-      body: RefreshIndicator(onRefresh: () async {await provider.getUsers();
+      appBar:AppBar(title: Text("User"),),
+      body:RefreshIndicator(onRefresh:()async{await provider.getUsers();
         },
-        child: Column(
-        children: [Padding(padding: EdgeInsets.all(10),
-     child: TextField(decoration: InputDecoration(hintText: "Search",
-   border: OutlineInputBorder(),),         
-    onChanged: (value) {provider.searchUser(value);
+        child:Column(
+        children:[Padding(padding: EdgeInsets.all(10),
+     child:TextField(decoration:InputDecoration(hintText:"Search",
+   border:OutlineInputBorder(),),         
+    onChanged:(value){provider.searchUser(value);
     },
    ),
     ),
-  Expanded(child: Builder(
-    builder: (_) {if (provider.isLoading) {
+  Expanded(child:Builder(
+    builder:(_){if(provider.isLoading) {
      return Center(
-     child: CircularProgressIndicator(),
+     child:CircularProgressIndicator(),
      );
      }
-    if (provider.errorMessage.isNotEmpty) {
+    if(provider.errorMessage.isNotEmpty) {
      return Center(
-  child: Text(provider.errorMessage),
+  child:Text(provider.errorMessage),
  );
     }
-   if (provider.users.isEmpty) {
-   return Center( child: Text("No Found"),
+   if(provider.users.isEmpty) {
+   return Center(child:Text("No Found"),
      );
       }
-
   return ListView.builder(
-  itemCount: provider.users.length,
-  itemBuilder: (context, index) {
-  final user = provider.users[index];
-   return UserCard(user: user,onTap: () {},
+  itemCount:provider.users.length,
+  itemBuilder:(context,index) {
+  final user=provider.users[index];
+   return UserCard(user:user,onTap: () {},
     );
            },
         );
