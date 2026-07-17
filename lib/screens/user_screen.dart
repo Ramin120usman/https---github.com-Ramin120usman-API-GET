@@ -50,7 +50,7 @@ class _UserListScreenState extends State<UserListScreen> {
   itemCount:provider.users.length,
   itemBuilder:(context,index) {
   final user=provider.users[index];
-   return UserCard(user:user,onTap: (){Navigator.push(context, MaterialPageRoute(builder: (_)=>UserDetailScreen(user: user)));},
+   return UserCard(user:user,onTap:(){Navigator.push(context, MaterialPageRoute(builder: (_)=>UserDetailScreen(user: user)));},
     );
            },
         );
